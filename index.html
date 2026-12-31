@@ -227,7 +227,6 @@
         }
         .reveal-child { opacity: 0; animation: childFadeUp 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
 
-        /* Botón flotante VIP en la esquina inferior derecha (donde está la fecha del PC) */
         .vip-float-btn {
             position: fixed; bottom: 20px; right: 20px; z-index: 999;
             background: var(--glass); border: 1px solid rgba(244, 127, 255, 0.55);
@@ -252,7 +251,6 @@
             box-shadow: 0 0 35px rgba(244, 127, 255, 0.55);
         }
 
-        /* Pantalla de bloqueo VIP */
         .vip-lock-wrap {
             grid-column: 1 / -1; max-width: 520px; margin: 20px auto; width: 100%;
             background: var(--glass); border: 1px solid rgba(244, 127, 255, 0.35);
@@ -298,7 +296,6 @@
         }
         .vip-discord-note:hover { color: #fff; border-color: #fff; }
 
-        /* Badges de boosters */
         .boosters-wrap {
             grid-column: 1 / -1; display: flex; flex-wrap: wrap;
             justify-content: center; gap: 14px; margin-bottom: 10px;
@@ -348,7 +345,7 @@
     <div id="intro-overlay">
         <div id="yt-bg-wrap">
             <img id="intro-thumb" src="https://i.imgur.com/YVE7lhi.png" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; transition: opacity 1s 0.4s; opacity: 1;">
-            <video src="https://files.catbox.moe/8mi084.mp4" autoplay loop muted playsinline style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:none;pointer-events:none;z-index:0;object-fit:cover;" onloadeddata="fadeOutThumb()">
+            <video src="https://files.catbox.moe/3dtf0r.webm" autoplay loop muted playsinline style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:none;pointer-events:none;z-index:0;object-fit:cover;" onloadeddata="fadeOutThumb()">
                 Tu navegador no soporta la etiqueta de video.
             </video>
         </div>
@@ -363,7 +360,7 @@
 
     <div id="main-ui" style="display: none;">
         <div id="main-video-bg-wrap">
-            <video src="https://files.catbox.moe/8mi084.mp4" autoplay loop muted playsinline id="main-video-bg" style="object-fit:cover;"></video>
+            <video src="https://files.catbox.moe/3dtf0r.webm" autoplay loop muted playsinline id="main-video-bg" style="object-fit:cover;"></video>
         </div>
         <div id="main-video-overlay"></div>
 
@@ -397,13 +394,12 @@
         <input type="range" id="volume-bar" min="0" max="1" step="0.1" value="0.5" oninput="setVol(this.value)">
     </div>
 
-
     <button class="vip-float-btn" id="vip-float-btn" onclick="openVipTab()" title="Sección VIP Boosters">
         <i class="fas fa-gem"></i>
         <span>VIP BOOST</span>
     </button>
 
-    <audio id="bg-audio" loop src="https://files.catbox.moe/tgkbob.mp3"></audio>
+    <audio id="bg-audio" loop src="https://files.catbox.moe/2d8sbk.mp3"></audio>
 
     <script>
         const isAndroid = /Android/i.test(navigator.userAgent);
@@ -421,18 +417,16 @@
                 {n:"Louis",r:"Owner",a:"https://cdn.discordapp.com/embed/avatars/0.png"},
             ],
             aportes: [
-                {t:"BRUTALITY",c:"JACOB",p:"fuemip",v:"fmVS7-nTmD4",d:"https://www.mediafire.com/file/rj4hc064ibyu767/BRUTALITY.rar/file"},
-                {t:"APORTE GIRLZ",c:"JACOB",p:"NO TIENE CONTRASEÑA",v:"VsXBeqeQHbQ",d:"https://www.mediafire.com/file/l6dun8dkpstz1ks/GIRLZ.rar/file"},
-                {t:"RECORDS",c:"SPR",p:"NO TIENE CONTRASEÑA",v:"SRxy3pkKEP8",d:"https://www.mediafire.com/file/4d0k4rdjjh5hz0g/Records.rar/file"},
-                {t:"LOUIS PACK V1",c:"Louis",p:"louisv1",v:"1Iq2YeDLVmM",d:"https://discord.gg/r99XwYmNPG"},
-                {t:"LOUIS PACK V2",c:"Louis",p:"louisv2",v:"DXF_-nyeaRQ",d:"https://discord.gg/r99XwYmNPG"},
+                {t:"GTA GFAS",c:"Angel",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/oqzzix.png",d:"https://www.mediafire.com/file/1y7df0v4zp1p2bz/GFAS.rar/file"},
+                {t:"GTA L",c:"SPR",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/52eh2b.png",d:"https://www.mediafire.com/file/24p83t3fp2sqpkk/L.rar/file"},
+                {t:"Selina Park",c:"Louis",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/mzlz5u.png",d:"https://www.mediafire.com/file/wsi4nbv829o1cd8/Selina+Park.rar/file"},
             ],
             datas: [
-                {t:"DataBlue",c:"MANZER",p:"NO TIENE",v:"Tv7fyMCG0G0",d:"https://www.mediafire.com/file/12efvtjw3392v58/DataBlue%F0%9F%94%B5MR%24.zip/file"},
-                {t:"DataNeogree",c:"TOMMY",p:"NO TIENE",v:"DXF_-nyeaRQ",d:"https://www.mediafire.com/file/mj5vg68kfgtyo41/Data+NeoGreen.zip/file"},
+                {t:"NOMBRE DE LA DATA",c:"MANZER",p:"CONTRASEÑA",v:"ID_YOUTUBE",d:"URL_DESCARGA"},
+                {t:"NOMBRE DE LA DATA",c:"TOMMY",p:"CONTRASEÑA",v:"ID_YOUTUBE",d:"URL_DESCARGA"},
             ],
             tops: [
-                {t:"TIFFANY",c:"Angel",des:959,v:"1Iq2YeDLVmM",d:"https://www.mediafire.com/file/wsiz41zichaeqxo/Tiffany.rar/file",p:"tiffanyctmr"},
+                {t:"NOMBRE DEL TOP",c:"Angel",des:0,v:"ID_YOUTUBE",d:"URL_DESCARGA",p:"CONTRASEÑA"},
             ],
             vipConfig: {
                 password: "27is", // <-- Cambia aquí la contraseña para los que boostean
@@ -444,27 +438,20 @@
                 // Agrega aquí más boosters: { n: "Nombre", r: "Server Booster", a: "URL_AVATAR" },
             ],
             vipAportes: [
-                { t: "APORTE PRIVADO VIP #1", c: "Angel", p: "vipboost1", v: "1Iq2YeDLVmM", d: "https://discord.gg/r99XwYmNPG" },
-                { t: "APORTE PRIVADO VIP #2", c: "TOMMY", p: "vipboost2", v: "DXF_-nyeaRQ", d: "https://discord.gg/r99XwYmNPG" },
-                // Agrega aquí los aportes privados para boosters
+                { t: "APORTE VIP", c: "Angel", p: "CONTRASEÑA", v: "ID_YOUTUBE", d: "URL_DESCARGA" },
+                { t: "APORTE VIP", c: "TOMMY", p: "CONTRASEÑA", v: "ID_YOUTUBE", d: "URL_DESCARGA" },
             ],
             venta: [
                 {
-                    t: "GTA VENDIDO / SIN NOMBRE", c: "Angel", cat: "realista",
-                    precio: "S/. 30k 🇨🇴", compradores: 1,
-                    img: "https://media.discordapp.net/attachments/1468622663466488004/1468695653264654550/sa-mp-070.png?ex=69e5326a&is=69e3e0ea&hm=3a719b3d7078396a2dea865dd13edf0da43bee8a45150b3c94992cc477b72bc6&=&format=webp&quality=lossless&width=1521&height=856",
+                    t: "NOMBRE DEL APORTE", c: "Angel", cat: "realista",
+                    precio: "PRECIO", compradores: 0,
+                    img: "URL_IMAGEN",
                     d: "https://discord.gg/r99XwYmNPG"
                 },
                 {
-                    t: "GTA VENDIDO / SIN NOMBRE", c: "JUANCHO", cat: "realista",
-                    precio: "S/. 25k 🇨🇴", compradores: 1,
-                    img: "https://media.discordapp.net/attachments/1468622663466488004/1485127806835753201/sa-mp-088.png?ex=69e4fdcd&is=69e3ac4d&hm=1b45cf59b1fc7288e45f44244c761ec008bb478b4f4085ca20d7269bcf097714&=&format=webp&quality=lossless",
-                    d: "https://discord.gg/r99XwYmNPG"
-                },
-                {
-                    t: "VIN ZY", c: "Angel", cat: "medio",
-                    precio: "S/. 20K 🇨🇴", compradores: 2,
-                    img: "https://media.discordapp.net/attachments/1468622663466488004/1470498940439892151/sa-mp-017.png?ex=69e52a5b&is=69e3d8db&hm=0efe35e076a03737e692abf0b8ad39b6da03ef0ba63ee754b26961bea66aef85&=&format=webp&quality=lossless&width=1521&height=856",
+                    t: "NOMBRE DEL APORTE", c: "JUANCHO", cat: "realista",
+                    precio: "PRECIO", compradores: 0,
+                    img: "URL_IMAGEN",
                     d: "https://discord.gg/r99XwYmNPG"
                 },
             ]
@@ -472,6 +459,31 @@
 
         const audio = document.getElementById('bg-audio');
         let currentCategory = 'todos';
+
+        var imgFallback = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23111%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E';
+
+        function isImageMedia(val) {
+            if (!val) return false;
+            var s = String(val).trim();
+            if (/^https?:\/\//i.test(s) || /^data:image\//i.test(s) || s.startsWith('./') || s.startsWith('../')) {
+                if (/\.(png|jpe?g|webp|gif|bmp|avif|svg)(\?|#|$)/i.test(s)) return true;
+                if (/(catbox\.moe|imgur\.com|i\.redd\.it|media\.discordapp\.net|cdn\.discordapp\.com)/i.test(s)) return true;
+            }
+            return false;
+        }
+
+        function buildMediaHtml(item, uid, delayMs, isModal) {
+            var val = (item.img || item.v || '').trim();
+            if (isImageMedia(val)) {
+                var cls = isModal ? 'modal-video-thumb' : 'media-box reveal-child';
+                var style = isModal ? ' style="cursor:default;"' : ' style="animation-delay:' + delayMs + 'ms"';
+                return '<div class="' + cls + '"' + style + '><img src="' + val + '" onerror="this.src=\'' + imgFallback + '\'" alt="' + item.t + '"></div>';
+            }
+            if (isModal) {
+                return '<div class="modal-video-thumb" id="' + uid + '" onclick="loadModalVideo(this,\'' + val + '\')"><img src="https://i.ytimg.com/vi/' + val + '/hqdefault.jpg" onerror="this.src=\'' + imgFallback + '\'" alt="thumb"><div class="play-button"></div></div>';
+            }
+            return '<div class="video-box reveal-child" id="' + uid + '" style="animation-delay:' + delayMs + 'ms" onclick="loadVideo(this,\'' + val + '\')"><img class="video-thumbnail" src="https://i.ytimg.com/vi/' + val + '/hqdefault.jpg" onerror="this.src=\'' + imgFallback + '\'" alt="thumb"><div class="play-button"></div></div>';
+        }
 
         var bulletCanvas = document.getElementById('bullet-canvas');
         var bctx = bulletCanvas.getContext('2d');
@@ -697,7 +709,7 @@
             var uid='mcard-'+(++modalVideoCounter);
             var topInfo=type==='top'&&item.des!==undefined?'<span class="modal-descargas-badge"><i class="fas fa-download"></i> '+item.des+' descargas</span>':'';
             var btnLabel=type==='data'?'DOWNLOAD DATA':'DOWNLOAD APORTE';
-            return '<div class="modal-card"><div class="modal-card-title">'+item.t+'</div>'+topInfo+'<div class="modal-card-pass"><i class="fas fa-key" style="color:#aaa;margin-right:5px;"></i>Contraseña: <span>'+item.p+'</span></div><div class="modal-video-thumb" id="'+uid+'" onclick="loadModalVideo(this,\''+item.v+'\')"><img src="https://i.ytimg.com/vi/'+item.v+'/hqdefault.jpg" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23000%22 width=%2216%22 height=%229%22/%3E%3Cpath fill=%22%23fff%22 opacity=%22.4%22 d=%22M6 3l4 2-4 2z%22/%3E%3C/svg%3E\'" alt="thumb"><div class="play-button"></div></div><a href="'+item.d+'" class="modal-download-btn" target="_blank"><i class="fas fa-download" style="margin-right:6px;"></i>'+btnLabel+'</a></div>';
+            return '<div class="modal-card"><div class="modal-card-title">'+item.t+'</div>'+topInfo+'<div class="modal-card-pass"><i class="fas fa-key" style="color:#aaa;margin-right:5px;"></i>Contraseña: <span>'+item.p+'</span></div>'+buildMediaHtml(item,uid,0,true)+'<a href="'+item.d+'" class="modal-download-btn" target="_blank"><i class="fas fa-download" style="margin-right:6px;"></i>'+btnLabel+'</a></div>';
         }
         function loadModalVideo(el,videoId){el.innerHTML='<iframe src="https://www.youtube.com/embed/'+videoId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';}
 
@@ -756,7 +768,6 @@
                 container.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px 20px;"><i class="fas fa-box-open" style="font-size:5rem;color:rgba(255,255,255,0.2);margin-bottom:20px;display:block;"></i><h2 style="font-family:\'Cinzel Decorative\',serif;color:#fff;margin-bottom:15px;font-size:2rem;">'+(currentCategory==='todos'?'PRÓXIMAMENTE':'NO HAY APORTES EN ESTA CATEGORÍA')+'</h2><p style="color:#666;font-size:1.2rem;">Estamos trabajando en nuevos aportes increíbles para ti.</p><a href="https://discord.gg/r99XwYmNPG" target="_blank" style="display:inline-block;margin-top:30px;padding:15px 40px;background:linear-gradient(45deg,#1a1a1a,#333);color:white;text-decoration:none;border-radius:8px;font-weight:bold;border:1px solid rgba(255,255,255,0.3);font-family:\'Cinzel\',serif;letter-spacing:2px;"><i class="fab fa-discord"></i> UNIRSE AL DISCORD</a></div>';
                 return;
             }
-            var imgFallback='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23111%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E';
             filtered.forEach(function(i,idx){
                 var cd=idx*(isLowEnd?45:90);
                 var comprText=i.compradores===0?'Sé el primero':i.compradores+(i.compradores===1?' persona lo tiene':' personas lo tienen');
@@ -794,7 +805,6 @@
             }
             return '<div class="card staff-card staff-card-animated"><div class="card-inner"><div class="avatar-wrapper"><div class="avatar-ring"></div><img src="'+i.a+'" class="avatar avatar-animated avatar-clickable" onclick="openStaffModal(\''+i.n+'\',\''+i.r+'\',\''+i.a+'\')" title="Ver aportes de '+i.n+'"></div><h3 class="name-animated">'+i.n+'</h3><div class="role role-animated">'+i.r+'</div>'+badgeHtml+(aporteCount>0?'<span class="avatar-hint"><i class="fas fa-hand-pointer" style="margin-right:4px;"></i>click en foto</span>':'')+'</div></div>';
         }
-
 
         let vipUnlocked = false;
 
@@ -842,7 +852,6 @@
                 return;
             }
 
-            // Sección de Boosters
             var boostersHtml = '<div style="grid-column:1/-1;text-align:center;margin-bottom:8px;">'
                 + '<span class="section-label" style="font-family:\'Cinzel\',serif;font-size:1rem;color:#f47fff;letter-spacing:4px;padding-bottom:6px;display:inline-block;animation-delay:0ms;">'
                 + '💎 𝐁𝐎𝐎𝐒𝐓𝐄𝐑𝐒 𝐕𝐈𝐏 💎<em class="section-line" style="background:#f47fff;animation-delay:0.3s;"></em></span>'
@@ -857,7 +866,6 @@
             });
             boostersHtml += '</div>';
 
-            // Título de Aportes Privados
             boostersHtml += '<div style="grid-column:1/-1;text-align:center;margin:20px 0 6px;">'
                 + '<span class="section-label" style="font-family:\'Cinzel\',serif;font-size:1rem;color:#fff;letter-spacing:4px;padding-bottom:6px;display:inline-block;animation-delay:120ms;">'
                 + '🔒 𝐀𝐏𝐎𝐑𝐓𝐄𝐒 𝐏𝐑𝐈𝐕𝐀𝐃𝐎𝐒 🔒<em class="section-line" style="background:rgba(244,127,255,0.65);animation-delay:0.45s;"></em></span></div>';
@@ -871,9 +879,7 @@
                     + '<h3 class="reveal-child" style="animation-delay:' + (cd + 60) + 'ms; color:#f47fff;">' + i.t + '</h3>'
                     + '<p class="reveal-child" style="animation-delay:' + (cd + 130) + 'ms"><b>CREADOR:</b> ' + i.c + '</p>'
                     + '<p class="reveal-child" style="animation-delay:' + (cd + 200) + 'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">' + i.p + '</span></p>'
-                    + '<div class="video-box reveal-child" id="' + uid + '" style="animation-delay:' + (cd + 270) + 'ms" onclick="loadVideo(this,\'' + i.v + '\')">'
-                    + '<img class="video-thumbnail" src="https://i.ytimg.com/vi/' + i.v + '/hqdefault.jpg" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23000%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E\'" alt="thumb">'
-                    + '<div class="play-button"></div></div>'
+                    + buildMediaHtml(i, uid, cd + 270, false)
                     + '<a href="' + i.d + '" class="download-link reveal-child" style="animation-delay:' + (cd + 340) + 'ms; border-color:rgba(244,127,255,0.45);" target="_blank">DOWNLOAD VIP</a>'
                     + '</div></div>';
             });
@@ -924,11 +930,11 @@
                     container.innerHTML=parts.join('');
                     requestAnimationFrame(function(){animateStaffCards();});
                 } else if(type==='aportes'){
-                    DATA.aportes.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p><div class="video-box reveal-child" id="'+uid+'" style="animation-delay:'+(cd+270)+'ms" onclick="loadVideo(this,\''+i.v+'\')"><img class="video-thumbnail" src="https://i.ytimg.com/vi/'+i.v+'/hqdefault.jpg" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23000%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E\'" alt="thumb"><div class="play-button"></div></div><a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
+                    DATA.aportes.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+270,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
                 } else if(type==='datas'){
-                    DATA.datas.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p><div class="video-box reveal-child" id="'+uid+'" style="animation-delay:'+(cd+270)+'ms" onclick="loadVideo(this,\''+i.v+'\')"><img class="video-thumbnail" src="https://i.ytimg.com/vi/'+i.v+'/hqdefault.jpg" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23000%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E\'" alt="thumb"><div class="play-button"></div></div><a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD DATA</a></div></div>';});
+                    DATA.datas.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+270,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD DATA</a></div></div>';});
                 } else if(type==='tops'){
-                    DATA.tops.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+190)+'ms"><b>DESCARGAS:</b> '+i.des+'</p><p class="reveal-child" style="animation-delay:'+(cd+250)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p><div class="video-box reveal-child" id="'+uid+'" style="animation-delay:'+(cd+320)+'ms" onclick="loadVideo(this,\''+i.v+'\')"><img class="video-thumbnail" src="https://i.ytimg.com/vi/'+i.v+'/hqdefault.jpg" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23000%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E\'" alt="thumb"><div class="play-button"></div></div><a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+390)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
+                    DATA.tops.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+190)+'ms"><b>DESCARGAS:</b> '+i.des+'</p><p class="reveal-child" style="animation-delay:'+(cd+250)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+320,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+390)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
                 }
             };
 
@@ -942,3 +948,4 @@
     </script>
 </body>
 </html>
+```[cite: 3, 4]
