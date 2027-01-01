@@ -91,6 +91,66 @@
         .card:hover { transform: translateY(-10px) rotateX(5deg); border-color: #fff; box-shadow: var(--glow); }
         .card:hover::before { left: 100%; }
 
+        /* Estilos sección Discord Hub */
+        .discord-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 26px; }
+        .discord-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+        .discord-stat-card {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 18px;
+            padding: 22px; text-align: center; box-shadow: var(--glow);
+        }
+        .discord-stat-card i { font-size: 1.5rem; color: #fff; margin-bottom: 10px; opacity: 0.85; }
+        .discord-stat-value { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; }
+        .discord-stat-label { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 2px; color: #aaa; margin-top: 6px; text-transform: uppercase; }
+
+        .discord-panel {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+        }
+        .discord-panel-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .discord-panel-title { font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; }
+        .discord-search {
+            background: rgba(0,0,0,0.65); border: 1px solid var(--border); color: #fff;
+            padding: 9px 14px; border-radius: 10px; font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem; min-width: 220px; outline: none; user-select: text; -webkit-user-select: text;
+        }
+        .discord-search:focus { border-color: #fff; }
+
+        .online-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .online-user-item {
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px; padding: 10px 14px; cursor: pointer; transition: 0.25s;
+        }
+        .online-user-item:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-2px); }
+        .online-avatar-wrap { position: relative; width: 42px; height: 42px; flex-shrink: 0; }
+        .online-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.4); }
+        .status-dot {
+            position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px;
+            border-radius: 50%; border: 2px solid #0a0a0a;
+        }
+        .status-online { background: #23a55a; }
+        .status-idle { background: #f0b232; }
+        .status-dnd { background: #f23f43; }
+        .online-name { font-weight: 700; font-size: 1rem; line-height: 1.1; }
+        .online-meta { font-size: 0.78rem; color: #aaa; }
+
+        .discord-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+        .creator-box { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; cursor: pointer; padding: 8px; border-radius: 14px; transition: 0.25s; }
+        .creator-box:hover { background: rgba(255,255,255,0.06); }
+        .creator-box img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+        .links-list { display: flex; flex-direction: column; gap: 10px; }
+        .link-row-btn {
+            display: flex; align-items: center; justify-content: space-between; width: 100%;
+            padding: 12px 16px; border-radius: 12px; text-decoration: none; color: #fff;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.18);
+            font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 1.5px; transition: 0.25s;
+            cursor: pointer; text-align: left;
+        }
+        .link-row-btn:hover { background: rgba(255,255,255,0.14); border-color: #fff; transform: translateX(4px); }
+        .yt-staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
         #bullet-canvas { position: fixed; inset: 0; z-index: 8000; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
 
         @keyframes staffReveal {
@@ -150,7 +210,7 @@
         .modal-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s; }
         .modal-card:hover { border-color: #fff; box-shadow: 0 0 20px rgba(255,255,255,0.1); transform: translateY(-4px); }
         .modal-card-title { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #fff; margin-bottom: 8px; line-height: 1.3; }
-        .modal-card-pass { font-size: 0.8rem; margin: 4px 0; color: #aaa; }
+        .modal-card-pass { font-size: 0.8rem; margin: 4px 0; color: #aaa; word-break: break-all; }
         .modal-card-pass span { color: #ddd; font-weight: bold; }
         .modal-video-thumb { position: relative; padding-bottom: 56.25%; margin: 10px 0; border: 1px solid #333; overflow: hidden; background: #000; border-radius: 6px; cursor: pointer; }
         .modal-video-thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -158,7 +218,7 @@
         .modal-video-thumb .play-button:hover { background: rgba(255,255,255,0.35); transform: translate(-50%,-50%) scale(1.1); }
         .modal-video-thumb .play-button::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-38%,-50%); width: 0; height: 0; border-left: 16px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
         .modal-video-thumb iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .modal-download-btn { display: block; width: 100%; padding: 10px; background: linear-gradient(45deg, #222, #444); color: #fff; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.8rem; margin-top: 10px; border-radius: 4px; transition: 0.3s; letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.25); -webkit-tap-highlight-color: transparent; outline: none; font-family: 'Cinzel', serif; }
+        .modal-download-btn { display: block; width: 100%; padding: 10px; background: linear-gradient(45deg, #222, #444); color: #fff; text-align: center; text-decoration: none; font-weight: bold; font-size: 0.8rem; margin-top: 10px; border-radius: 4px; transition: 0.3s; letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.25); -webkit-tap-highlight-color: transparent; outline: none; font-family: 'Cinzel', serif; cursor: pointer; }
         .modal-download-btn:hover { filter: brightness(1.5); letter-spacing: 2px; border-color: #fff; }
         .modal-empty { grid-column: 1/-1; text-align: center; padding: 40px 20px; color: #555; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 2px; }
         .modal-empty i { font-size: 3rem; color: rgba(255,255,255,0.15); display: block; margin-bottom: 16px; }
@@ -239,92 +299,29 @@
             -webkit-tap-highlight-color: transparent; outline: none;
         }
         .vip-float-btn i { color: #f47fff; font-size: 1rem; text-shadow: 0 0 10px rgba(244,127,255,0.6); }
-        .vip-float-btn:hover {
-            background: rgba(244, 127, 255, 0.14);
-            border-color: #f47fff;
-            box-shadow: 0 0 30px rgba(244, 127, 255, 0.45);
-            transform: translateY(-2px);
-        }
-        .vip-float-btn.active {
-            background: rgba(244, 127, 255, 0.2);
-            border-color: #f47fff;
-            box-shadow: 0 0 35px rgba(244, 127, 255, 0.55);
-        }
+        .vip-float-btn:hover { background: rgba(244, 127, 255, 0.14); border-color: #f47fff; box-shadow: 0 0 30px rgba(244, 127, 255, 0.45); transform: translateY(-2px); }
+        .vip-float-btn.active { background: rgba(244, 127, 255, 0.2); border-color: #f47fff; box-shadow: 0 0 35px rgba(244, 127, 255, 0.55); }
 
-        .vip-lock-wrap {
-            grid-column: 1 / -1; max-width: 520px; margin: 20px auto; width: 100%;
-            background: var(--glass); border: 1px solid rgba(244, 127, 255, 0.35);
-            border-radius: 22px; padding: 40px 30px; text-align: center;
-            box-shadow: 0 0 40px rgba(244, 127, 255, 0.12);
-        }
-        .vip-lock-icon {
-            font-size: 2.8rem; color: #f47fff; margin-bottom: 16px;
-            text-shadow: 0 0 20px rgba(244, 127, 255, 0.5);
-        }
-        .vip-lock-wrap h2 {
-            font-family: 'Cinzel Decorative', serif; font-size: 1.5rem;
-            color: #fff; margin-bottom: 10px; letter-spacing: 2px;
-        }
-        .vip-lock-wrap p {
-            color: #aaa; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5;
-        }
-        .vip-pass-input {
-            width: 100%; padding: 13px 18px; border-radius: 8px;
-            background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(244, 127, 255, 0.4);
-            color: #fff; font-family: 'Cinzel', serif; font-size: 0.9rem;
-            letter-spacing: 2px; text-align: center; outline: none; margin-bottom: 14px;
-            user-select: text; -webkit-user-select: text;
-        }
+        .vip-lock-wrap { grid-column: 1 / -1; max-width: 520px; margin: 20px auto; width: 100%; background: var(--glass); border: 1px solid rgba(244, 127, 255, 0.35); border-radius: 22px; padding: 40px 30px; text-align: center; box-shadow: 0 0 40px rgba(244, 127, 255, 0.12); }
+        .vip-lock-icon { font-size: 2.8rem; color: #f47fff; margin-bottom: 16px; text-shadow: 0 0 20px rgba(244, 127, 255, 0.5); }
+        .vip-lock-wrap h2 { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: #fff; margin-bottom: 10px; letter-spacing: 2px; }
+        .vip-lock-wrap p { color: #aaa; font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+        .vip-pass-input { width: 100%; padding: 13px 18px; border-radius: 8px; background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(244, 127, 255, 0.4); color: #fff; font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px; text-align: center; outline: none; margin-bottom: 14px; user-select: text; -webkit-user-select: text; }
         .vip-pass-input:focus { border-color: #f47fff; box-shadow: 0 0 15px rgba(244, 127, 255, 0.3); }
-        .vip-unlock-btn {
-            width: 100%; padding: 13px; border-radius: 6px;
-            background: linear-gradient(45deg, #2a1030, #5b1d68);
-            border: 1px solid rgba(244, 127, 255, 0.6); color: #fff;
-            font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700;
-            letter-spacing: 2px; cursor: pointer; transition: 0.3s;
-        }
+        .vip-unlock-btn { width: 100%; padding: 13px; border-radius: 6px; background: linear-gradient(45deg, #2a1030, #5b1d68); border: 1px solid rgba(244, 127, 255, 0.6); color: #fff; font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: 0.3s; }
         .vip-unlock-btn:hover { filter: brightness(1.3); box-shadow: 0 0 22px rgba(244, 127, 255, 0.4); }
-        .vip-error-msg {
-            color: #ff6b81; font-size: 0.82rem; margin-top: 12px; min-height: 18px;
-            font-family: 'Cinzel', serif; letter-spacing: 1px;
-        }
-        .vip-discord-note {
-            display: inline-block; margin-top: 18px; color: #f47fff;
-            text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.78rem;
-            letter-spacing: 1.5px; border-bottom: 1px solid rgba(244, 127, 255, 0.4);
-            padding-bottom: 2px; transition: 0.25s;
-        }
+        .vip-error-msg { color: #ff6b81; font-size: 0.82rem; margin-top: 12px; min-height: 18px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        .vip-discord-note { display: inline-block; margin-top: 18px; color: #f47fff; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 1.5px; border-bottom: 1px solid rgba(244, 127, 255, 0.4); padding-bottom: 2px; transition: 0.25s; }
         .vip-discord-note:hover { color: #fff; border-color: #fff; }
 
-        .boosters-wrap {
-            grid-column: 1 / -1; display: flex; flex-wrap: wrap;
-            justify-content: center; gap: 14px; margin-bottom: 10px;
-        }
-        .booster-chip {
-            display: flex; align-items: center; gap: 10px;
-            background: rgba(244, 127, 255, 0.08);
-            border: 1px solid rgba(244, 127, 255, 0.4);
-            border-radius: 50px; padding: 8px 18px 8px 8px;
-            box-shadow: 0 0 18px rgba(244, 127, 255, 0.12);
-        }
-        .booster-chip img {
-            width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
-            border: 2px solid #f47fff;
-        }
-        .booster-chip .b-name {
-            font-family: 'Cinzel', serif; font-size: 0.85rem; color: #fff; letter-spacing: 1px;
-        }
-        .booster-chip .b-tag {
-            font-size: 0.65rem; color: #f47fff; text-transform: uppercase; letter-spacing: 1.5px;
-        }
+        .boosters-wrap { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 10px; }
+        .booster-chip { display: flex; align-items: center; gap: 10px; background: rgba(244, 127, 255, 0.08); border: 1px solid rgba(244, 127, 255, 0.4); border-radius: 50px; padding: 8px 18px 8px 8px; box-shadow: 0 0 18px rgba(244, 127, 255, 0.12); }
+        .booster-chip img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #f47fff; }
+        .booster-chip .b-name { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #fff; letter-spacing: 1px; }
+        .booster-chip .b-tag { font-size: 0.65rem; color: #f47fff; text-transform: uppercase; letter-spacing: 1.5px; }
         .vip-card { border-color: rgba(244, 127, 255, 0.35); }
         .vip-card:hover { border-color: #f47fff; box-shadow: 0 0 24px rgba(244, 127, 255, 0.3); }
-        .vip-logout-btn {
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.25);
-            color: #ccc; padding: 6px 14px; border-radius: 20px; cursor: pointer;
-            font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 1.5px;
-            margin-left: 12px; transition: 0.25s;
-        }
+        .vip-logout-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.25); color: #ccc; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 1.5px; margin-left: 12px; transition: 0.25s; }
         .vip-logout-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
         @media (max-width: 768px) {
             .vip-float-btn { padding: 11px 16px; font-size: 0.7rem; bottom: 16px; right: 16px; }
@@ -375,6 +372,7 @@
                 <button class="filter-btn nav-ready" onclick="tab('datas', this)">DATAS</button>
                 <button class="filter-btn nav-ready" onclick="tab('tops', this)">TOP APORTES</button>
                 <button class="filter-btn nav-ready" onclick="tab('venta', this)">APORTES EN VENTA</button>
+                <button class="filter-btn nav-ready" onclick="tab('discord', this)">DISCORD</button>
             </div>
         </div>
         <div id="category-filters" class="sub-filters" style="display:none">
@@ -391,7 +389,8 @@
 
     <div class="player-bar">
         <button onclick="toggleAudio()" style="background:none; border:none; color:#fff; cursor:pointer;"><i id="p-icon" class="fas fa-play"></i></button>
-        <input type="range" id="volume-bar" min="0" max="1" step="0.1" value="0.5" oninput="setVol(this.value)">
+        <input type="range" id="volume-bar" min="0" max="100" step="1" value="15" oninput="setVol(this.value)">
+        <span id="vol-label" style="font-family:'Orbitron',sans-serif;font-size:0.75rem;min-width:38px;text-align:right;color:#ddd;">15%</span>
     </div>
 
     <button class="vip-float-btn" id="vip-float-btn" onclick="openVipTab()" title="Sección VIP Boosters">
@@ -412,30 +411,47 @@
 
         const DATA = {
             equipo: [
-                {n:"Angel",r:"Owner",a:"https://cdn.discordapp.com/attachments/1587743521283112982/1588044094062592040/2dd535f6a33ae12dd94fb92aafd3d71c.png?ex=6b3724d0&is=6b35d350&hm=d02da69ec9d9d6d441423e61f00af76d1041ec9cde82026de710473edbb37c64"},
-                {n:"Nombre",r:"Sub Encargado",a:"https://cdn.discordapp.com/embed/avatars/3.png?size=2048"},
-                {n:"Louis",r:"Owner",a:"https://cdn.discordapp.com/embed/avatars/0.png"},
+                {n:"Angel",r:"Owner",a:"https://cdn.discordapp.com/attachments/1587743521283112982/1588044094062592040/2dd535f6a33ae12dd94fb92aafd3d71c.png?ex=6b3724d0&is=6b35d350&hm=d02da69ec9d9d6d441423e61f00af76d1041ec9cde82026de710473edbb37c64", yt:"https://www.youtube.com/@Angel"},
+                {n:"Nombre",r:"Sub Encargado",a:"https://cdn.discordapp.com/embed/avatars/3.png?size=2048", yt:"https://www.youtube.com"},
+                {n:"Louis",r:"Owner",a:"https://cdn.discordapp.com/embed/avatars/0.png", yt:"https://www.youtube.com"},
             ],
+            discordInfo: {
+                serverId: "", // Opcional: pon el ID del servidor si activaste el Widget JSON de Discord
+                totalMembers: 0, // Fallback manual si no usas widget (0 = muestra "—" si no hay widget)
+                onlineCount: null, // Fallback manual si no usas widget
+                creator: {
+                    name: "Angel",
+                    role: "Creador de la web & Owner",
+                    avatar: "https://cdn.discordapp.com/attachments/1587743521283112982/1588044094062592040/2dd535f6a33ae12dd94fb92aafd3d71c.png?ex=6b3724d0&is=6b35d350&hm=d02da69ec9d9d6d441423e61f00af76d1041ec9cde82026de710473edbb37c64",
+                    url: "https://discord.gg/r99XwYmNPG"
+                },
+                links: [
+                    { label: "Servidor Principal Discord", url: "https://discord.gg/r99XwYmNPG", icon: "fab fa-discord" },
+                    { label: "Página Web Oficial", url: "https://chiteros-mods.vercel.app/", icon: "fas fa-globe" }
+                ],
+                onlineUsers: [
+                    { name: "Angel", status: "online", activity: "En CHITEROS MODS", avatar: "https://cdn.discordapp.com/attachments/1587743521283112982/1588044094062592040/2dd535f6a33ae12dd94fb92aafd3d71c.png?ex=6b3724d0&is=6b35d350&hm=d02da69ec9d9d6d441423e61f00af76d1041ec9cde82026de710473edbb37c64" },
+                    { name: "Louis", status: "idle", activity: "Ausente", avatar: "https://cdn.discordapp.com/embed/avatars/0.png" }
+                ]
+            },
             aportes: [
                 {t:"GTA GFAS",c:"Angel",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/oqzzix.png",d:"https://www.mediafire.com/file/1y7df0v4zp1p2bz/GFAS.rar/file"},
                 {t:"GTA L",c:"SPR",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/52eh2b.png",d:"https://www.mediafire.com/file/24p83t3fp2sqpkk/L.rar/file"},
                 {t:"Selina Park",c:"Louis",p:"NO TIENE CONTRASEÑA",v:"https://files.catbox.moe/mzlz5u.png",d:"https://www.mediafire.com/file/wsi4nbv829o1cd8/Selina+Park.rar/file"},
             ],
             datas: [
-                {t:"NOMBRE DE LA DATA",c:"MANZER",p:"CONTRASEÑA",v:"ID_YOUTUBE",d:"URL_DESCARGA"},
-                {t:"NOMBRE DE LA DATA",c:"TOMMY",p:"CONTRASEÑA",v:"ID_YOUTUBE",d:"URL_DESCARGA"},
+                {t:"NOMBRE DATA",c:"USUARIO",p:"NO TIENE CONTRASEÑA",v:"FOTO",d:"DESCARGA"},
             ],
             tops: [
                 {t:"NOMBRE DEL TOP",c:"Angel",des:0,v:"ID_YOUTUBE",d:"URL_DESCARGA",p:"CONTRASEÑA"},
             ],
             vipConfig: {
-                password: "27is", // <-- Cambia aquí la contraseña para los que boostean
+                password: "27is",
                 discord: "https://discord.gg/r99XwYmNPG"
             },
             boosters: [
                 { n: "Angel", r: "Server Booster", a: "https://cdn.discordapp.com/attachments/1587743521283112982/1588044094062592040/2dd535f6a33ae12dd94fb92aafd3d71c.png?ex=6b3724d0&is=6b35d350&hm=d02da69ec9d9d6d441423e61f00af76d1041ec9cde82026de710473edbb37c64" },
                 { n: "Louis", r: "Server Booster", a: "https://cdn.discordapp.com/embed/avatars/0.png" },
-                // Agrega aquí más boosters: { n: "Nombre", r: "Server Booster", a: "URL_AVATAR" },
             ],
             vipAportes: [
                 { t: "APORTE VIP", c: "Angel", p: "CONTRASEÑA", v: "ID_YOUTUBE", d: "URL_DESCARGA" },
@@ -443,24 +459,212 @@
             ],
             venta: [
                 {
-                    t: "NOMBRE DEL APORTE", c: "Angel", cat: "realista",
-                    precio: "PRECIO", compradores: 0,
-                    img: "URL_IMAGEN",
+                    t: "gta cdn", c: "Angel", cat: "realista",
+                    precio: "120 MX", compradores: 6,
+                    img: "https://files.catbox.moe/l0g44x.png",
                     d: "https://discord.gg/r99XwYmNPG"
-                },
-                {
-                    t: "NOMBRE DEL APORTE", c: "JUANCHO", cat: "realista",
-                    precio: "PRECIO", compradores: 0,
-                    img: "URL_IMAGEN",
-                    d: "https://discord.gg/r99XwYmNPG"
-                },
+                }
             ]
         };
 
         const audio = document.getElementById('bg-audio');
+        audio.volume = 0.15;
         let currentCategory = 'todos';
+        let liveDiscordState = { total: null, online: null, members: null };
 
         var imgFallback = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect fill=%22%23111%22 width=%2216%22 height=%229%22/%3E%3C/svg%3E';
+
+        async function syncDiscordWidget() {
+            const sid = (DATA.discordInfo.serverId || '').trim();
+            if (!sid) return;
+            try {
+                const res = await fetch('https://discord.com/api/guilds/' + sid + '/widget.json');
+                if (!res.ok) return;
+                const json = await res.json();
+                liveDiscordState.online = typeof json.presence_count === 'number' ? json.presence_count : null;
+                if (Array.isArray(json.members)) {
+                    liveDiscordState.members = json.members.map(function(m) {
+                        return {
+                            name: m.username,
+                            status: m.status || 'online',
+                            activity: (m.game && m.game.name) ? m.game.name : 'Conectado',
+                            avatar: m.avatar_url
+                        };
+                    });
+                }
+                if (currentTab === 'discord') renderDiscord();
+            } catch (_) {}
+        }
+
+        function filterOnlineList(query) {
+            const q = (query || '').trim().toLowerCase();
+            document.querySelectorAll('.online-user-item').forEach(function(el) {
+                const name = (el.getAttribute('data-name') || '').toLowerCase();
+                el.style.display = name.includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function openInfoModal(data) {
+            const avatarHtml = data.avatar
+                ? '<img class="modal-avatar" src="' + data.avatar + '" onerror="this.src=\'' + imgFallback + '\'" alt="' + (data.title || '') + '">'
+                : '<div class="modal-avatar" style="display:flex;align-items:center;justify-content:center;background:#161616;font-size:1.8rem;"><i class="' + (data.icon || 'fas fa-info-circle') + '"></i></div>';
+
+            const extraLines = (data.meta || []).map(function(row) {
+                return '<div class="modal-card-pass"><i class="' + (row.icon || 'fas fa-circle-info') + '" style="color:#aaa;margin-right:6px;"></i>' + row.label + ': <span>' + row.value + '</span></div>';
+            }).join('');
+
+            const safeUrl = data.url ? data.url.replace(/'/g, "\\'") : '';
+            const actionsHtml = '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">'
+                + (data.url ? '<a href="' + data.url + '" target="_blank" class="modal-download-btn" style="flex:1;min-width:200px;"><i class="fas fa-arrow-up-right-from-square" style="margin-right:6px;"></i>' + (data.btnText || 'ABRIR ENLACE') + '</a>' : '')
+                + (data.url ? '<button type="button" onclick="copyModalLink(\'' + safeUrl + '\', this)" class="modal-download-btn" style="flex:0 0 auto;padding:10px 18px;"><i class="fas fa-copy" style="margin-right:6px;"></i>COPIAR LINK</button>' : '')
+                + '</div>';
+
+            const html = '<div class="modal-header">'
+                + avatarHtml
+                + '<div class="modal-header-info"><h2>' + (data.title || '').toUpperCase() + '</h2>'
+                + (data.subtitle ? '<div class="modal-role">' + data.subtitle + '</div>' : '')
+                + '</div></div>'
+                + '<div class="modal-card" style="background:rgba(255,255,255,0.03);">'
+                + (data.description ? '<p style="color:#ddd;margin-bottom:12px;line-height:1.5;">' + data.description + '</p>' : '')
+                + extraLines
+                + actionsHtml
+                + '</div>';
+
+            document.getElementById('modal-inner-content').innerHTML = html;
+            document.getElementById('staff-modal-overlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function copyModalLink(url, btn) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(function(){});
+            }
+            if (btn) {
+                const prev = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check" style="margin-right:6px;"></i>COPIADO';
+                setTimeout(function(){ btn.innerHTML = prev; }, 1400);
+            }
+        }
+
+        function openOnlineUserModal(idx) {
+            const members = liveDiscordState.members || DATA.discordInfo.onlineUsers || [];
+            const m = members[idx];
+            if (!m) return;
+            openInfoModal({
+                title: m.name,
+                subtitle: 'Usuario conectado',
+                avatar: m.avatar,
+                description: 'Estado actual dentro del servidor de Discord.',
+                meta: [
+                    { icon: 'fas fa-signal', label: 'Estado', value: m.status || 'online' },
+                    { icon: 'fas fa-gamepad', label: 'Actividad', value: m.activity || 'Conectado' }
+                ],
+                url: DATA.discordInfo.links[0] ? DATA.discordInfo.links[0].url : '',
+                btnText: 'IR AL DISCORD'
+            });
+        }
+
+        function openCreatorModal() {
+            const c = DATA.discordInfo.creator;
+            openInfoModal({
+                title: c.name,
+                subtitle: c.role,
+                avatar: c.avatar,
+                description: 'Responsable del desarrollo y mantenimiento de la web de CHITEROS MODS.',
+                meta: [{ icon: 'fab fa-discord', label: 'Enlace', value: c.url }],
+                url: c.url,
+                btnText: 'ABRIR CONTACTO'
+            });
+        }
+
+        function openDiscordLinkModal(idx) {
+            const l = (DATA.discordInfo.links || [])[idx];
+            if (!l) return;
+            openInfoModal({
+                title: l.label,
+                subtitle: 'Link oficial de Discord / Web',
+                icon: l.icon || 'fas fa-link',
+                description: 'Acceso directo verificado de la comunidad.',
+                meta: [{ icon: 'fas fa-link', label: 'URL', value: l.url }],
+                url: l.url,
+                btnText: 'ENTRAR AHORA'
+            });
+        }
+
+        function openStaffYtModal(idx) {
+            const s = dedupeStaff(DATA.equipo)[idx];
+            if (!s) return;
+            const ytUrl = s.yt || 'https://www.youtube.com';
+            openInfoModal({
+                title: s.n,
+                subtitle: s.r + ' • Canal de YouTube',
+                avatar: s.a,
+                description: 'Canal oficial de YouTube de este miembro del staff.',
+                meta: [{ icon: 'fab fa-youtube', label: 'Canal', value: ytUrl }],
+                url: ytUrl,
+                btnText: 'IR A YOUTUBE'
+            });
+        }
+
+        function renderDiscord() {
+            const container = document.getElementById('grid-content');
+            const info = DATA.discordInfo;
+            const members = liveDiscordState.members || info.onlineUsers || [];
+            const onlineCount = liveDiscordState.online !== null ? liveDiscordState.online : (info.onlineCount !== null ? info.onlineCount : members.length);
+            const totalCount = liveDiscordState.total !== null ? liveDiscordState.total : (info.totalMembers > 0 ? info.totalMembers : '—');
+            const staffList = dedupeStaff(DATA.equipo);
+
+            const membersHtml = members.length
+                ? members.map(function(m, idx) {
+                    const st = ['online', 'idle', 'dnd'].includes(m.status) ? m.status : 'online';
+                    return '<div class="online-user-item" data-name="' + m.name + '" onclick="openOnlineUserModal(' + idx + ')">'
+                        + '<div class="online-avatar-wrap"><img src="' + m.avatar + '" onerror="this.src=\'' + imgFallback + '\'" alt="' + m.name + '"><span class="status-dot status-' + st + '"></span></div>'
+                        + '<div><div class="online-name">' + m.name + '</div><div class="online-meta">' + (m.activity || st) + '</div></div>'
+                        + '</div>';
+                }).join('')
+                : '<div style="color:#888;font-size:0.9rem;">No hay miembros visibles en la lista.</div>';
+
+            const linksHtml = (info.links || []).map(function(l, idx) {
+                return '<button type="button" class="link-row-btn" onclick="openDiscordLinkModal(' + idx + ')"><span><i class="' + (l.icon || 'fas fa-link') + '" style="margin-right:8px;"></i>' + l.label + '</span><i class="fas fa-circle-info"></i></button>';
+            }).join('');
+
+            const ytHtml = staffList.map(function(s, idx) {
+                return '<button type="button" class="link-row-btn" onclick="openStaffYtModal(' + idx + ')"><span><i class="fab fa-youtube" style="margin-right:8px;color:#ff4d4d;"></i>' + s.n + ' <small style="color:#aaa;">(' + s.r + ')</small></span><i class="fas fa-circle-info"></i></button>';
+            }).join('');
+
+            container.innerHTML =
+                '<div class="discord-wrap card-stagger">'
+                + '<div class="discord-stats-grid">'
+                +   '<div class="discord-stat-card"><i class="fas fa-users"></i><div class="discord-stat-value">' + totalCount + '</div><div class="discord-stat-label">Total de usuarios</div></div>'
+                +   '<div class="discord-stat-card"><i class="fas fa-circle-dot" style="color:#23a55a;"></i><div class="discord-stat-value">' + onlineCount + '</div><div class="discord-stat-label">Usuarios conectados</div></div>'
+                +   '<div class="discord-stat-card"><i class="fas fa-user-shield"></i><div class="discord-stat-value">' + staffList.length + '</div><div class="discord-stat-label">Miembros del staff</div></div>'
+                + '</div>'
+                + '<div class="discord-panel">'
+                +   '<div class="discord-panel-header">'
+                +     '<div class="discord-panel-title"><i class="fas fa-signal" style="margin-right:8px;color:#23a55a;"></i>Lista de usuarios conectados</div>'
+                +     '<input type="text" class="discord-search" placeholder="Buscar usuario..." oninput="filterOnlineList(this.value)">'
+                +   '</div>'
+                +   '<div class="online-list">' + membersHtml + '</div>'
+                + '</div>'
+                + '<div class="discord-two-col">'
+                +   '<div class="discord-panel">'
+                +     '<div class="discord-panel-title" style="margin-bottom:16px;"><i class="fas fa-code" style="margin-right:8px;"></i>Creador de la web y links</div>'
+                +     '<div class="creator-box" onclick="openCreatorModal()">'
+                +       '<img src="' + info.creator.avatar + '" onerror="this.src=\'' + imgFallback + '\'" alt="' + info.creator.name + '">'
+                +       '<div><h3 style="margin:0;font-family:\'Cinzel\',serif;">' + info.creator.name + '</h3><div class="role">' + info.creator.role + '</div></div>'
+                +     '</div>'
+                +     '<div class="links-list">'
+                +       '<button type="button" class="link-row-btn" onclick="openCreatorModal()"><span><i class="fas fa-user-check" style="margin-right:8px;"></i>Contacto / Perfil del creador</span><i class="fas fa-circle-info"></i></button>'
+                +       linksHtml
+                +     '</div>'
+                +   '</div>'
+                +   '<div class="discord-panel">'
+                +     '<div class="discord-panel-title" style="margin-bottom:16px;"><i class="fab fa-youtube" style="margin-right:8px;color:#ff4d4d;"></i>YouTube de cada miembro del staff</div>'
+                +     '<div class="yt-staff-grid">' + ytHtml + '</div>'
+                +   '</div>'
+                + '</div>'
+                + '</div>';
+        }
 
         function isImageMedia(val) {
             if (!val) return false;
@@ -492,10 +696,7 @@
         var bRafId = null;
         var bAnimating = false;
 
-        function resizeBulletCanvas() {
-            bulletCanvas.width  = window.innerWidth;
-            bulletCanvas.height = window.innerHeight;
-        }
+        function resizeBulletCanvas() { bulletCanvas.width = window.innerWidth; bulletCanvas.height = window.innerHeight; }
         resizeBulletCanvas();
         window.addEventListener('resize', resizeBulletCanvas);
 
@@ -518,97 +719,19 @@
             var oc = document.createElement('canvas');
             oc.width = oc.height = Math.ceil(r * 5);
             var cx = oc.width/2, cy = oc.height/2;
-            var c  = oc.getContext('2d');
-            var rng = (function(s){ return function(){ s=(s*9301+49297)%233280; return s/233280; }; })(seed||Math.random()*999|0);
-
-            var outerGrad = c.createRadialGradient(cx,cy,r*0.6,cx,cy,r*2.2);
-            outerGrad.addColorStop(0,'rgba(0,0,0,0)');
-            outerGrad.addColorStop(0.5,'rgba(0,0,0,0.55)');
-            outerGrad.addColorStop(1,'rgba(0,0,0,0)');
-            c.beginPath(); c.arc(cx,cy,r*2.2,0,Math.PI*2);
-            c.fillStyle=outerGrad; c.fill();
-
+            var c = oc.getContext('2d');
             var holeGrad = c.createRadialGradient(cx-r*0.12,cy-r*0.12,0,cx,cy,r);
-            holeGrad.addColorStop(0,'#000');
-            holeGrad.addColorStop(0.55,'#090909');
-            holeGrad.addColorStop(0.8,'rgba(20,10,5,0.9)');
-            holeGrad.addColorStop(1,'rgba(0,0,0,0)');
-            c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2);
-            c.fillStyle=holeGrad; c.fill();
-
-            c.beginPath(); c.arc(cx,cy,r*0.92,0,Math.PI*2);
-            c.strokeStyle='rgba(220,200,180,0.85)'; c.lineWidth=r*0.09; c.stroke();
-            c.beginPath(); c.arc(cx,cy,r*0.78,0,Math.PI*2);
-            c.strokeStyle='rgba(255,255,255,0.25)'; c.lineWidth=r*0.05; c.stroke();
-
-            var numCracks = 10 + Math.floor(rng()*8);
-            for (var n=0; n<numCracks; n++) {
-                var baseAng = (n/numCracks)*Math.PI*2 + (rng()-0.5)*0.5;
-                var crackLen = r*(1.5+rng()*2.2);
-                c.beginPath();
-                var px=cx+Math.cos(baseAng)*r*0.9, py=cy+Math.sin(baseAng)*r*0.9;
-                c.moveTo(px,py);
-                var segs=4+Math.floor(rng()*4);
-                for (var s=0; s<segs; s++) {
-                    var frac=(s+1)/segs;
-                    var da=(rng()-0.5)*0.55;
-                    var nx=cx+Math.cos(baseAng+da)*crackLen*frac;
-                    var ny=cy+Math.sin(baseAng+da)*crackLen*frac;
-                    c.lineTo(nx,ny);
-                    if (rng()>0.42) {
-                        var ba2=baseAng+(rng()-0.5)*1.4;
-                        var bl2=crackLen*(0.18+rng()*0.22)*(1-frac);
-                        c.lineTo(nx+Math.cos(ba2)*bl2, ny+Math.sin(ba2)*bl2);
-                        c.lineTo(nx,ny);
-                    }
-                }
-                var al=0.5+rng()*0.45;
-                c.strokeStyle='rgba(255,255,255,'+al+')'; c.lineWidth=0.7+rng()*1.6; c.stroke();
-            }
-
-            for (var g=0; g<18; g++) {
-                var ga=rng()*Math.PI*2;
-                var gr=r*(0.9+rng()*1.4);
-                var gs=r*(0.04+rng()*0.1);
-                c.beginPath();
-                c.moveTo(cx+Math.cos(ga)*gr, cy+Math.sin(ga)*gr);
-                c.lineTo(cx+Math.cos(ga+0.4)*gr+gs, cy+Math.sin(ga+0.4)*gr+gs);
-                c.lineTo(cx+Math.cos(ga-0.3)*gr-gs, cy+Math.sin(ga-0.3)*gr-gs);
-                c.closePath();
-                c.fillStyle='rgba(200,185,160,'+(0.1+rng()*0.3)+')'; c.fill();
-            }
-
-            var glow=c.createRadialGradient(cx,cy,0,cx,cy,r*1.8);
-            glow.addColorStop(0,'rgba(200,120,30,0.18)');
-            glow.addColorStop(0.4,'rgba(180,80,10,0.07)');
-            glow.addColorStop(1,'rgba(0,0,0,0)');
-            c.beginPath(); c.arc(cx,cy,r*1.8,0,Math.PI*2);
-            c.fillStyle=glow; c.fill();
-
+            holeGrad.addColorStop(0,'#000'); holeGrad.addColorStop(1,'rgba(0,0,0,0)');
+            c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fillStyle=holeGrad; c.fill();
             return {canvas:oc, dx:x-cx, dy:y-cy};
         }
 
         function spawnDebris(x, y, r) {
-            var count = isMobile ? 18 : 38;
+            var count = isMobile ? 12 : 24;
             for (var i=0; i<count; i++) {
-                var angle=Math.random()*Math.PI*2;
-                var speed=2+Math.random()*7;
-                var type=Math.random()>0.5?'shard':'dust';
-                bParticles.push({
-                    x:x, y:y,
-                    vx:Math.cos(angle)*speed*(0.5+Math.random()),
-                    vy:Math.sin(angle)*speed*(0.5+Math.random())-Math.random()*3,
-                    life:1, decay:0.025+Math.random()*0.04,
-                    size:type==='shard'?(1.5+Math.random()*(r*0.18)):(3+Math.random()*(r*0.35)),
-                    rot:Math.random()*Math.PI*2, rotV:(Math.random()-0.5)*0.35,
-                    gravity:type==='dust'?0.06:0.14, type:type,
-                    r:200+Math.floor(Math.random()*55),
-                    g:160+Math.floor(Math.random()*55),
-                    b:110+Math.floor(Math.random()*55),
-                });
+                var angle=Math.random()*Math.PI*2, speed=2+Math.random()*6;
+                bParticles.push({ x:x, y:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed-2, life:1, decay:0.03+Math.random()*0.04, size:2+Math.random()*4 });
             }
-            var strAngle=-Math.PI/2+(Math.random()-0.5)*0.8;
-            bParticles.push({type:'streak',x:x,y:y,angle:strAngle,len:r*(2.5+Math.random()*2),life:1,decay:0.06});
         }
 
         function bParticleLoop() {
@@ -616,34 +739,15 @@
             var W=bulletCanvas.width, H=bulletCanvas.height;
             bctx.clearRect(0,0,W,H);
             bHoles.forEach(function(h){ bctx.drawImage(h.canvas,h.dx,h.dy); });
-            bParticles=bParticles.filter(function(p){ return p.life>0; });
-            bParticles.forEach(function(p) {
-                p.life-=p.decay;
-                if(p.life<=0) return;
-                var al=Math.max(0,p.life);
-                bctx.save(); bctx.globalAlpha=al;
-                if(p.type==='shard'){
-                    bctx.translate(p.x,p.y); bctx.rotate(p.rot);
-                    bctx.fillStyle='rgba('+p.r+','+p.g+','+p.b+',1)';
-                    bctx.beginPath(); bctx.moveTo(0,-p.size); bctx.lineTo(p.size*0.4,p.size*0.5); bctx.lineTo(-p.size*0.4,p.size*0.5); bctx.closePath(); bctx.fill();
-                    p.x+=p.vx; p.y+=p.vy; p.vy+=p.gravity; p.rot+=p.rotV;
-                } else if(p.type==='dust'){
-                    var dg=bctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size);
-                    dg.addColorStop(0,'rgba('+p.r+','+p.g+','+p.b+',0.55)');
-                    dg.addColorStop(1,'rgba(0,0,0,0)');
-                    bctx.fillStyle=dg; bctx.beginPath(); bctx.arc(p.x,p.y,p.size,0,Math.PI*2); bctx.fill();
-                    p.x+=p.vx*0.6; p.y+=p.vy*0.6; p.vy+=p.gravity*0.3; p.size*=1.04;
-                } else if(p.type==='streak'){
-                    var sx=p.x+Math.cos(p.angle)*p.len, sy=p.y+Math.sin(p.angle)*p.len;
-                    var sg=bctx.createLinearGradient(sx,sy,p.x,p.y);
-                    sg.addColorStop(0,'rgba(255,220,150,0)');
-                    sg.addColorStop(1,'rgba(255,220,150,'+al*0.6+')');
-                    bctx.strokeStyle=sg; bctx.lineWidth=2;
-                    bctx.beginPath(); bctx.moveTo(sx,sy); bctx.lineTo(p.x,p.y); bctx.stroke();
-                }
-                bctx.restore();
+            bParticles = bParticles.filter(function(p){ return p.life>0; });
+            bParticles.forEach(function(p){
+                p.life -= p.decay;
+                if (p.life <= 0) return;
+                bctx.fillStyle = 'rgba(255,220,160,'+p.life+')';
+                bctx.fillRect(p.x, p.y, p.size, p.size);
+                p.x += p.vx; p.y += p.vy; p.vy += 0.15;
             });
-            bRafId=requestAnimationFrame(bParticleLoop);
+            bRafId = requestAnimationFrame(bParticleLoop);
         }
 
         function bulletTransition(callback) {
@@ -651,44 +755,27 @@
             bulletTransitioning=true; bParticles=[]; bHoles=[]; bAnimating=true;
             var W=bulletCanvas.width, H=bulletCanvas.height;
             bctx.clearRect(0,0,W,H);
-            bulletCanvas.style.transition='none';
-            bulletCanvas.style.opacity='1';
-            bulletCanvas.style.background='transparent';
-            bRafId=requestAnimationFrame(bParticleLoop);
-            var shots=isMobile?5:10;
-            var holes=[];
+            bulletCanvas.style.transition='none'; bulletCanvas.style.opacity='1';
+            bRafId = requestAnimationFrame(bParticleLoop);
+            var shots = isMobile ? 4 : 8, fired = 0;
             for (var s=0; s<shots; s++) {
-                holes.push({
-                    x:60+Math.random()*(W-120),
-                    y:60+Math.random()*(H-120),
-                    r:isMobile?(20+Math.random()*20):(30+Math.random()*38),
-                    delay:s*60
-                });
-            }
-            var fired=0;
-            holes.forEach(function(h,idx){
-                setTimeout(function(){
-                    screenShake(isMobile?3:6);
-                    var hole=makeBulletHole(h.x,h.y,h.r,idx*77+13);
-                    bHoles.push(hole); spawnDebris(h.x,h.y,h.r); fired++;
-                    if(fired===holes.length){
+                setTimeout(function(idx){
+                    var x=60+Math.random()*(W-120), y=60+Math.random()*(H-120), r=24+Math.random()*28;
+                    screenShake(isMobile?3:5);
+                    bHoles.push(makeBulletHole(x,y,r,idx*77+13));
+                    spawnDebris(x,y,r);
+                    fired++;
+                    if (fired === shots) {
                         setTimeout(function(){
                             cancelAnimationFrame(bRafId); bAnimating=false;
-                            bctx.fillStyle='rgba(0,0,0,0.92)'; bctx.fillRect(0,0,W,H);
-                            bHoles.forEach(function(hh){ bctx.drawImage(hh.canvas,hh.dx,hh.dy); });
                             callback();
-                            setTimeout(function(){
-                                bulletCanvas.style.transition='opacity 0.6s ease';
-                                bulletCanvas.style.opacity='0';
-                                setTimeout(function(){
-                                    bctx.clearRect(0,0,W,H);
-                                    bulletTransitioning=false;
-                                },650);
-                            },80);
-                        },420);
+                            bulletCanvas.style.transition='opacity 0.5s ease';
+                            bulletCanvas.style.opacity='0';
+                            setTimeout(function(){ bctx.clearRect(0,0,W,H); bulletTransitioning=false; },550);
+                        },250);
                     }
-                },h.delay);
-            });
+                }, s*55, s);
+            }
         }
 
         function dedupeStaff(list) {
@@ -739,10 +826,15 @@
             overlay.style.opacity='0'; overlay.style.pointerEvents='none';
             document.getElementById('main-ui').style.display='block';
             animateNav();
+            syncDiscordWidget();
             setTimeout(function(){
                 overlay.style.display='none';
                 tab('equipo',document.querySelector('.filter-btn'));
-                setTimeout(function(){audio.play().catch(function(){});document.getElementById('p-icon').className='fas fa-pause';},120);
+                setTimeout(function(){
+                    setVol(document.getElementById('volume-bar').value);
+                    audio.play().catch(function(){});
+                    document.getElementById('p-icon').className='fas fa-pause';
+                },120);
             },fadeDur+40);
         }
 
@@ -807,82 +899,21 @@
         }
 
         let vipUnlocked = false;
+        function openVipTab(){var vipBtn=document.getElementById('vip-float-btn');if(vipBtn)vipBtn.classList.add('active');tab('vip',null);}
+        function checkVipPassword(){var input=document.getElementById('vip-pass-input'),err=document.getElementById('vip-error-msg');if(!input)return;if(input.value.trim()===DATA.vipConfig.password){vipUnlocked=true;renderVip();}else{err.textContent='Contraseña incorrecta. Boostea el servidor para obtenerla.';input.value='';input.focus();}}
+        function lockVip(){vipUnlocked=false;renderVip();}
 
-        function openVipTab() {
-            var vipBtn = document.getElementById('vip-float-btn');
-            if (vipBtn) vipBtn.classList.add('active');
-            tab('vip', null);
-        }
-
-        function checkVipPassword() {
-            var input = document.getElementById('vip-pass-input');
-            var err   = document.getElementById('vip-error-msg');
-            if (!input) return;
-            var val = input.value.trim();
-            if (val === DATA.vipConfig.password) {
-                vipUnlocked = true;
-                renderVip();
-            } else {
-                err.textContent = 'Contraseña incorrecta. Boostea el servidor para obtenerla.';
-                input.value = '';
-                input.focus();
-            }
-        }
-
-        function lockVip() {
-            vipUnlocked = false;
-            renderVip();
-        }
-
-        function renderVip() {
-            var container = document.getElementById('grid-content');
-            container.innerHTML = '';
-
-            if (!vipUnlocked) {
-                container.innerHTML =
-                    '<div class="vip-lock-wrap reveal-child">'
-                    + '<div class="vip-lock-icon"><i class="fas fa-gem"></i></div>'
-                    + '<h2>SECCIÓN VIP BOOSTERS</h2>'
-                    + '<p>Esta área es exclusiva para quienes <b>boostean</b> nuestro servidor de Discord. Ingresa la contraseña que recibiste al boostear para ver a los boosters y descargar los aportes privados.</p>'
-                    + '<input type="password" id="vip-pass-input" class="vip-pass-input" placeholder="INGRESA LA CONTRASEÑA" onkeydown="if(event.key===\'Enter\') checkVipPassword()">'
-                    + '<button class="vip-unlock-btn" onclick="checkVipPassword()"><i class="fas fa-lock-open" style="margin-right:8px;"></i>DESBLOQUEAR ACCESO</button>'
-                    + '<div id="vip-error-msg" class="vip-error-msg"></div>'
-                    + '<a href="' + DATA.vipConfig.discord + '" target="_blank" class="vip-discord-note"><i class="fab fa-discord" style="margin-right:6px;"></i>¿No tienes la contraseña? Boostea en Discord</a>'
-                    + '</div>';
+        function renderVip(){
+            var container=document.getElementById('grid-content');container.innerHTML='';
+            if(!vipUnlocked){
+                container.innerHTML='<div class="vip-lock-wrap reveal-child"><div class="vip-lock-icon"><i class="fas fa-gem"></i></div><h2>SECCIÓN VIP BOOSTERS</h2><p>Esta área es exclusiva para quienes <b>boostean</b> nuestro servidor de Discord.</p><input type="password" id="vip-pass-input" class="vip-pass-input" placeholder="INGRESA LA CONTRASEÑA" onkeydown="if(event.key===\'Enter\') checkVipPassword()"><button class="vip-unlock-btn" onclick="checkVipPassword()"><i class="fas fa-lock-open" style="margin-right:8px;"></i>DESBLOQUEAR ACCESO</button><div id="vip-error-msg" class="vip-error-msg"></div><a href="'+DATA.vipConfig.discord+'" target="_blank" class="vip-discord-note"><i class="fab fa-discord" style="margin-right:6px;"></i>¿No tienes la contraseña? Boostea en Discord</a></div>';
                 return;
             }
-
-            var boostersHtml = '<div style="grid-column:1/-1;text-align:center;margin-bottom:8px;">'
-                + '<span class="section-label" style="font-family:\'Cinzel\',serif;font-size:1rem;color:#f47fff;letter-spacing:4px;padding-bottom:6px;display:inline-block;animation-delay:0ms;">'
-                + '💎 𝐁𝐎𝐎𝐒𝐓𝐄𝐑𝐒 𝐕𝐈𝐏 💎<em class="section-line" style="background:#f47fff;animation-delay:0.3s;"></em></span>'
-                + '<button class="vip-logout-btn" onclick="lockVip()"><i class="fas fa-lock" style="margin-right:5px;"></i>Bloquear</button>'
-                + '</div><div class="boosters-wrap">';
-
-            DATA.boosters.forEach(function(b) {
-                boostersHtml += '<div class="booster-chip">'
-                    + '<img src="' + b.a + '" alt="' + b.n + '">'
-                    + '<div><div class="b-name">' + b.n + '</div><div class="b-tag">' + b.r + '</div></div>'
-                    + '</div>';
-            });
-            boostersHtml += '</div>';
-
-            boostersHtml += '<div style="grid-column:1/-1;text-align:center;margin:20px 0 6px;">'
-                + '<span class="section-label" style="font-family:\'Cinzel\',serif;font-size:1rem;color:#fff;letter-spacing:4px;padding-bottom:6px;display:inline-block;animation-delay:120ms;">'
-                + '🔒 𝐀𝐏𝐎𝐑𝐓𝐄𝐒 𝐏𝐑𝐈𝐕𝐀𝐃𝐎𝐒 🔒<em class="section-line" style="background:rgba(244,127,255,0.65);animation-delay:0.45s;"></em></span></div>';
-
-            container.innerHTML = boostersHtml;
-
-            DATA.vipAportes.forEach(function(i, idx) {
-                var uid = 'video-' + Math.random().toString(36).substr(2, 9);
-                var cd  = idx * (isLowEnd ? 45 : 90);
-                container.innerHTML += '<div class="card vip-card card-stagger" style="animation-delay:' + cd + 'ms"><div class="card-inner">'
-                    + '<h3 class="reveal-child" style="animation-delay:' + (cd + 60) + 'ms; color:#f47fff;">' + i.t + '</h3>'
-                    + '<p class="reveal-child" style="animation-delay:' + (cd + 130) + 'ms"><b>CREADOR:</b> ' + i.c + '</p>'
-                    + '<p class="reveal-child" style="animation-delay:' + (cd + 200) + 'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">' + i.p + '</span></p>'
-                    + buildMediaHtml(i, uid, cd + 270, false)
-                    + '<a href="' + i.d + '" class="download-link reveal-child" style="animation-delay:' + (cd + 340) + 'ms; border-color:rgba(244,127,255,0.45);" target="_blank">DOWNLOAD VIP</a>'
-                    + '</div></div>';
-            });
+            var boostersHtml='<div style="grid-column:1/-1;text-align:center;margin-bottom:8px;"><span class="section-label" style="font-family:\'Cinzel\',serif;font-size:1rem;color:#f47fff;letter-spacing:4px;padding-bottom:6px;display:inline-block;">💎 𝐁𝐎𝐎𝐒𝐓𝐄𝐑𝐒 𝐕𝐈𝐏 💎</span><button class="vip-logout-btn" onclick="lockVip()"><i class="fas fa-lock" style="margin-right:5px;"></i>Bloquear</button></div><div class="boosters-wrap">';
+            DATA.boosters.forEach(function(b){boostersHtml+='<div class="booster-chip"><img src="'+b.a+'" alt="'+b.n+'"><div><div class="b-name">'+b.n+'</div><div class="b-tag">'+b.r+'</div></div></div>';});
+            boostersHtml+='</div>';
+            container.innerHTML=boostersHtml;
+            DATA.vipAportes.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card vip-card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="color:#f47fff;">'+i.t+'</h3><p><b>CREADOR:</b> '+i.c+'</p><p><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+200,false)+'<a href="'+i.d+'" class="download-link" target="_blank">DOWNLOAD VIP</a></div></div>';});
         }
 
         var currentTab='equipo';
@@ -893,23 +924,18 @@
             document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
             if(btn)btn.classList.add('active');
             var vf=document.getElementById('vip-float-btn');
-            if(vf){ if(type==='vip') vf.classList.add('active'); else vf.classList.remove('active'); }
+            if(vf){if(type==='vip')vf.classList.add('active');else vf.classList.remove('active');}
 
             var doRender=function(){
-                currentTab=type;
-                hasRenderedOnce=true;
+                currentTab=type; hasRenderedOnce=true;
                 var container=document.getElementById('grid-content');
                 var categoryFilters=document.getElementById('category-filters');
                 container.innerHTML='';
 
-                if(type==='vip'){
-                    categoryFilters.style.display='none';
-                    renderVip(); return;
-                }
-
+                if(type==='vip'){categoryFilters.style.display='none';renderVip();return;}
+                if(type==='discord'){categoryFilters.style.display='none';renderDiscord();syncDiscordWidget();return;}
                 if(type==='venta'){
-                    categoryFilters.style.display='flex';
-                    currentCategory='todos';
+                    categoryFilters.style.display='flex'; currentCategory='todos';
                     document.querySelectorAll('.category-btn').forEach(function(b){b.classList.remove('active');});
                     document.querySelector('.category-btn').classList.add('active');
                     renderVenta(); return;
@@ -930,22 +956,35 @@
                     container.innerHTML=parts.join('');
                     requestAnimationFrame(function(){animateStaffCards();});
                 } else if(type==='aportes'){
-                    DATA.aportes.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+270,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
+                    DATA.aportes.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3>'+i.t+'</h3><p><b>CREADOR:</b> '+i.c+'</p><p><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+150,false)+'<a href="'+i.d+'" class="download-link" target="_blank">DOWNLOAD APORTE</a></div></div>';});
                 } else if(type==='datas'){
-                    DATA.datas.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+200)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+270,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+340)+'ms" target="_blank">DOWNLOAD DATA</a></div></div>';});
+                    DATA.datas.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3>'+i.t+'</h3><p><b>CREADOR:</b> '+i.c+'</p><p><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+150,false)+'<a href="'+i.d+'" class="download-link" target="_blank">DOWNLOAD DATA</a></div></div>';});
                 } else if(type==='tops'){
-                    DATA.tops.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3 class="reveal-child" style="animation-delay:'+(cd+60)+'ms">'+i.t+'</h3><p class="reveal-child" style="animation-delay:'+(cd+130)+'ms"><b>CREADOR:</b> '+i.c+'</p><p class="reveal-child" style="animation-delay:'+(cd+190)+'ms"><b>DESCARGAS:</b> '+i.des+'</p><p class="reveal-child" style="animation-delay:'+(cd+250)+'ms"><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+320,false)+'<a href="'+i.d+'" class="download-link reveal-child" style="animation-delay:'+(cd+390)+'ms" target="_blank">DOWNLOAD APORTE</a></div></div>';});
+                    DATA.tops.forEach(function(i,idx){var uid='video-'+Math.random().toString(36).substr(2,9);var cd=idx*(isLowEnd?45:90);container.innerHTML+='<div class="card card-stagger" style="animation-delay:'+cd+'ms"><div class="card-inner"><h3>'+i.t+'</h3><p><b>CREADOR:</b> '+i.c+'</p><p><b>DESCARGAS:</b> '+i.des+'</p><p><b>CONTRASEÑA:</b> <span style="color:#ccc">'+i.p+'</span></p>'+buildMediaHtml(i,uid,cd+150,false)+'<a href="'+i.d+'" class="download-link" target="_blank">DOWNLOAD APORTE</a></div></div>';});
                 }
             };
 
             if(isFirst){ doRender(); } else { bulletTransition(doRender); }
         }
 
-        function toggleAudio(){if(audio.paused){audio.play();document.getElementById('p-icon').className='fas fa-pause';}else{audio.pause();document.getElementById('p-icon').className='fas fa-play';}}
-        function setVol(v){audio.volume=v;}
+        function toggleAudio(){
+            if(audio.paused){
+                audio.volume = (Number(document.getElementById('volume-bar').value) || 15) / 100;
+                audio.play();
+                document.getElementById('p-icon').className='fas fa-pause';
+            } else {
+                audio.pause();
+                document.getElementById('p-icon').className='fas fa-play';
+            }
+        }
+        function setVol(v){
+            var num = Math.max(0, Math.min(100, parseInt(v, 10) || 0));
+            audio.volume = num / 100;
+            var lbl = document.getElementById('vol-label');
+            if(lbl) lbl.textContent = num + '%';
+        }
         function fadeOutThumb(){var t=document.getElementById('intro-thumb');if(t)t.style.opacity='0';}
         setTimeout(function(){var w=document.getElementById('intro-content-wrapper');if(w)w.style.opacity='1';},3000);
     </script>
 </body>
 </html>
-```[cite: 3, 4]
